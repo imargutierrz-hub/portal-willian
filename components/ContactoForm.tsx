@@ -10,6 +10,7 @@ export default function ContactoForm() {
   const [nombre, setNombre] = useState("")
   const [email, setEmail] = useState("")
   const [mensaje, setMensaje] = useState("")
+  const [web, setWeb] = useState("") // honeypot: los humanos no lo ven
   const [confirmarEmail, setConfirmarEmail] = useState("")
   const [correoNoCoincide, setCorreoNoCoincide] = useState(false)
   const [estado, setEstado] = useState<"listo" | "enviando" | "enviado" | "error">(
@@ -30,7 +31,7 @@ export default function ContactoForm() {
       const res = await fetch("/api/contacto", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nombre, email, mensaje }),
+        body: JSON.stringify({ nombre, email, mensaje, web }),
       })
 
       if (!res.ok) throw new Error()
@@ -67,7 +68,7 @@ export default function ContactoForm() {
   return (
     <form
       onSubmit={enviar}
-      className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+      className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
@@ -111,6 +112,13 @@ export default function ContactoForm() {
           required
           className={CAMPO}
         />
+      </div>
+
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>
+          No llenar este campo
+          <input type="text" tabIndex={-1} autoComplete="off" value={web} onChange={(e) => setWeb(e.target.value)} />
+        </label>
       </div>
 
       <div className="mt-4">

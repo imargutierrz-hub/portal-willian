@@ -1273,6 +1273,18 @@ export default function Home() {
               <a href="#contacto" className="hover:text-white transition">
                 Contacto
               </a>
+
+              <Link href="/privacidad" className="hover:text-white transition">
+                Privacidad
+              </Link>
+
+              <Link href="/terminos" className="hover:text-white transition">
+                Términos
+              </Link>
+
+              <Link href="/cancelacion" className="hover:text-white transition">
+                Cancelación
+              </Link>
             </div>
 
             <a

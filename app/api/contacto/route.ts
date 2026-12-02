@@ -8,7 +8,10 @@ const CORREO_DESTINO = "wagutierrezdev@gmail.com"
 
 export async function POST(request: Request) {
   try {
-    const { nombre, email, mensaje } = await request.json()
+    const { nombre, email, mensaje, web } = await request.json()
+
+    // Honeypot: si un bot llenó el campo oculto, fingimos éxito y no enviamos nada.
+    if (web) return NextResponse.json({ ok: true })
 
     if (!nombre?.trim() || !email?.trim() || !mensaje?.trim()) {
       return NextResponse.json(
